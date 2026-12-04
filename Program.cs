@@ -62,3 +62,103 @@ for (int i = 0; i < points1.Length; i++) {
 foreach (int point1 in points1) {
     Console.WriteLine(point1);
 }
+
+
+
+Console.WriteLine();
+Console.WriteLine("Шаг 3. Исходный код.");
+int[] grades2 = { 4, 5, 3, 5, 4, 2 };
+
+for (int i = 0; i < grades2.Length - 1; i++) {
+    for (int j = 0; j < grades2.Length - 1 - i; j++) {
+        if (grades2[j] > grades2[j + 1]) {
+            int temp2 = grades2[j];
+            grades2[j] = grades2[j + 1];
+            grades2[j + 1] = temp2;
+        }
+    }
+}
+
+foreach (int grade2 in grades2) {
+    Console.WriteLine(grade2);
+}
+
+
+
+Console.WriteLine();
+Console.WriteLine("Шаг 3. Выполненное задание.");
+int[] grades3 = {4, 5, 3, 5, 4, 2};
+
+for(int a = 0; a < grades3.Length; a++) {
+    for(int b = 0; b < grades3.Length -1 - a; b++) {
+        if (grades3[b] < grades3[b+1]) {
+            int temp3 = grades3[b];
+            grades3[b] = grades3[b + 1];
+            grades3[b + 1] = temp3;
+        }
+    }
+}
+foreach (int grade3 in grades3) {
+    Console.WriteLine(grade3);
+}
+
+
+
+Console.WriteLine();
+Console.WriteLine("Шаг 4. Исходный код.");
+int[] GenerateScheduleSlots(int lessonsCount) {
+    int[] slots = new int[lessonsCount];
+
+    for (int i = 0; i < lessonsCount; i++) {
+        slots[i] = i + 1;
+    }
+
+    return slots;
+}
+
+int[] slots = GenerateScheduleSlots(6);
+
+foreach (int slot in slots) {
+    Console.WriteLine(slot);
+}
+
+
+
+Console.WriteLine();
+Console.WriteLine("Шаг 4. Выполненное задание.");
+int[] GenerateScheduleSlots1(int lessonsCount1) {
+    int[] slots1 = new int[lessonsCount1];
+
+    for (int c = 0; c < lessonsCount1; c++) {
+        slots1[c] = c + 1;
+    }
+
+    return slots1;
+}
+
+int[] GenerateEvenSlots1(int lessonsCount1) {
+    int[] evenSlots1 = new int[lessonsCount1];
+    int evenNumber1 = 2; 
+
+    for (int j = 0; j < lessonsCount1; j++) {
+        evenSlots1[j] = evenNumber1;
+        evenNumber1 += 2; 
+    }
+    return evenSlots1;
+}
+
+int[] slots1 = GenerateScheduleSlots1(6);
+
+foreach (int slot1 in slots1) {
+    Console.WriteLine(slot1);
+}
+
+int[] evenSlots1 = GenerateEvenSlots1(6);
+Console.WriteLine("Чётные слоты (2, 4, 6...):");
+
+foreach (int evenSlot1 in evenSlots1) {
+    Console.WriteLine(evenSlot1);
+}
+
+
+
