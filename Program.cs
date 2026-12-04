@@ -37,7 +37,7 @@ Console.WriteLine($"Средний балл группы: {avar1}");
 
 Console.WriteLine();
 Console.WriteLine("Шаг 2. Исходный код.");
-int[] points = { 4, 7, 2, 9, 5 };
+int[] points = {4, 7, 2, 9, 5};
 
 for (int i = 0; i < points.Length; i++) {
     points[i] = points[i] + 1;
@@ -67,7 +67,7 @@ foreach (int point1 in points1) {
 
 Console.WriteLine();
 Console.WriteLine("Шаг 3. Исходный код.");
-int[] grades2 = { 4, 5, 3, 5, 4, 2 };
+int[] grades2 = {4, 5, 3, 5, 4, 2};
 
 for (int i = 0; i < grades2.Length - 1; i++) {
     for (int j = 0; j < grades2.Length - 1 - i; j++) {
@@ -79,7 +79,8 @@ for (int i = 0; i < grades2.Length - 1; i++) {
     }
 }
 
-foreach (int grade2 in grades2) {
+foreach (int grade2 in grades2)
+{
     Console.WriteLine(grade2);
 }
 
@@ -162,3 +163,100 @@ foreach (int evenSlot1 in evenSlots1) {
 
 
 
+Console.WriteLine();
+Console.WriteLine("Шаг 5. Исходный код.");
+int[] grades4 = {4, 5, 3, 5, 4, 2};
+Array.Sort(grades4);
+
+foreach (int grade4 in grades4) {
+    Console.WriteLine(grade4);
+}
+
+
+
+Console.WriteLine();
+Console.WriteLine("Задача А.");
+Console.Write("Введите N: ");
+int n = int.Parse(Console.ReadLine());
+
+int[] squares = new int[n];
+
+for (int i = 0; i < n; i++) {
+    squares[i] = (i + 1) * (i + 1); 
+}
+
+foreach (int square in squares) {
+    Console.WriteLine(square);
+}
+
+
+
+Console.WriteLine();
+Console.WriteLine("Задача Б.");
+int[] numbers = {3, -3, 0, -1, 8, -7, 4};
+
+for (int i = 0; i < numbers.Length; i++) {
+    if (numbers[i] < 0) {
+        numbers[i] = 0;
+    }
+}
+
+foreach (int number in numbers) {
+    Console.Write(number + " ");
+    Console.WriteLine();
+}
+
+
+
+Console.WriteLine();
+Console.Write("Введите свою фамилию: "); 
+string surname = Console.ReadLine()!.Trim(); 
+if (string.IsNullOrEmpty(surname)) { 
+Console.WriteLine("Фамилия не введена. Завершение работы."); 
+return; 
+} 
+Random rnd = new(surname.GetHashCode() + DateTime.Now.DayOfYear); 
+var assigned = Enumerable.Range(1, 10) 
+.OrderBy(_ => rnd.Next()) 
+.Take(2) 
+.OrderBy(x => x) 
+.ToList();
+Console.WriteLine($"Задачи: №{assigned[0]} и №{assigned[1]}"); 
+
+
+
+Console.WriteLine();
+Console.WriteLine("Вариант 3. Сортировка строк.");
+string[] names = {"Дарья", "Борис", "Анна", "Егор", "Виктор"};
+
+for (int i = 0; i < names.Length - 1; i++) {
+    for (int j = 0; j < names.Length - 1 - i; j++) {
+        if (string.Compare(names[j], names[j + 1]) > 0) {
+            string tempName = names[j];
+            names[j] = names[j + 1];
+            names[j + 1] = tempName;
+        }
+    }
+}
+
+foreach (string name in names) {
+    Console.WriteLine(name);
+}
+
+
+
+Console.WriteLine();
+Console.WriteLine("Вариант 5. Разворот массива.");
+int[] values = {10, 20, 30, 40, 50};
+
+for (int i = 0; i < values.Length / 2; i++) {
+    int j = values.Length - 1 - i;
+
+    int tempValue = values[i];
+    values[i] = values[j];
+    values[j] = tempValue;
+}
+
+foreach (int value in values) {
+    Console.WriteLine(value);
+}
